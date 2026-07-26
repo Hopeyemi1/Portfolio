@@ -59,7 +59,7 @@ function Home() {
             dashboard systems, and modern user interfaces.
             <br />
             <br />
-            I have experience building production-ready applications
+            I have experience in building production-ready applications
             including WeConnect and an Enterprise Document Management
             System (EDMS), delivering clean interfaces and scalable
             user experiences.
