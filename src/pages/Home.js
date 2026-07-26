@@ -204,16 +204,18 @@ function Home() {
             </span>
 
             <div className="projectBtns">
-                <a href="#">Live Demo</a>
+              <button className="privateBtn">
+                Live Demo Coming Soon
+              </button>
 
-                <a
-                    href="https://github.com/Hopeyemi1"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    GitHub
-                </a>
-                </div>
+              <a
+                href="https://github.com/Hopeyemi1"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
+            </div>
             </div>
           {/* EDMS */}
           <div className="projectCard">
