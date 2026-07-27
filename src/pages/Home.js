@@ -130,22 +130,28 @@ function Home() {
 </section>
 
 <section className="experience">
-  <h2>Experience</h2>
+  <h2>Professional Experience</h2>
 
   <div className="experienceCard">
-    <h3>Frontend Developer</h3>
-
+    <h3>Frontend Developer Intern</h3>
     <p>
-      Built modern React applications including
-      WeConnect and an Enterprise Document
-      Management System (EDMS).
+      Worked as a Frontend Developer Intern, collaborating with a development
+      team to build and maintain enterprise web applications using React and
+      modern frontend technologies.
     </p>
 
     <ul>
-      <li>Developed responsive interfaces</li>
-      <li>Built reusable React component </li>
-      <li>Implemented document workflows</li>
-      <li>Built dashboard systems</li>
+      <li>Developed responsive and reusable React components.</li>
+      <li>Integrated frontend applications with REST APIs.</li>
+      <li>Collaborated with backend developers to implement business requirements.</li>
+      <li>Improved user interfaces and overall user experience.</li>
+      <li>Worked on confidential enterprise projects including:</li>
+      <ul>
+        <li>Enterprise Document Management System (EDMS)</li>
+        <li>Ogun State Internal Revenue Service (OGIRS) Portal</li>
+        <li>Ogun State Government Revenue System (OGSR)</li>
+        <li>HEISTA Platform</li>
+      </ul>
     </ul>
   </div>
 </section>
