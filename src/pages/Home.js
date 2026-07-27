@@ -190,38 +190,41 @@ function Home() {
         <div className="projectGrid">
 
           {/* WeConnect */}
-          <div className="projectCard">
-            <img
+            <div className="projectCard">
+              <img
                 src={weconnectDashboard}
                 alt="WeConnect Dashboard"
                 className="projectImage"
-            />
+              />
 
-            <h3>WeConnect</h3>
+              <h3>WeConnect</h3>
 
-            <p>
-                Professional networking platform featuring dashboard analytics,
-                profile management, connections tracking, messaging interfaces,
-                notifications, and responsive layouts.
-            </p>
+              <p>
+                <strong>Professional Networking Platform (In Development)</strong>
+                <br /><br />
+                WeConnect is a professional networking platform designed to empower
+                digital and financial professionals to showcase their expertise, build
+                visibility, and unlock global opportunities.
+                <br /><br />
+                The platform is currently under active development and is being built
+                with a strong focus on scalability, security, and production readiness.
+              </p>
 
-            <span>
-                React • JavaScript • CSS Modules • Responsive Design
-            </span>
+              <span>
+                React • JavaScript • CSS Modules • REST APIs • Responsive Design
+              </span>
 
-            <div className="projectBtns">
-              <button className="privateBtn">
-                Live Demo Coming Soon
-              </button>
+              <div className="projectBtns">
+                <button className="privateBtn">
+                  Production Launch Coming Soon
+                </button>
+              </div>
 
-              <a
-                href="https://github.com/Hopeyemi1"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-              </a>
-            </div>
+              <div className="projectStatus">
+                <p>
+                  <strong>Status:</strong> Private project under active development.
+                </p>
+              </div>
             </div>
           {/* EDMS */}
           <div className="projectCard">
