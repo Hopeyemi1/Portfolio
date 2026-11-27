@@ -1,41 +1,28 @@
 import "./Home.css";
-import { useState } from "react";
 import weconnectDashboard from "../assets/weconnect-dashboard.png";
 
 function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
   return (
     <div className="portfolio">
       {/* NAVBAR */}
-      <nav className="navbar">
+      <nav className="navbar" aria-label="Main navigation">
         <h2 className="logo">Yusuf Mubarak</h2>
 
-        <button
-          className="navToggle"
-          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <span />
-          <span />
-          <span />
-        </button>
-
-        <ul className={`navLinks ${menuOpen ? "open" : ""}`}>
+        <ul className="navLinks">
           <li>
-            <a href="#about" onClick={() => setMenuOpen(false)}>About</a>
+            <a href="#about">About</a>
           </li>
 
           <li>
-            <a href="#skills" onClick={() => setMenuOpen(false)}>Skills</a>
+            <a href="#skills">Skills</a>
           </li>
 
           <li>
-            <a href="#projects" onClick={() => setMenuOpen(false)}>Projects</a>
+            <a href="#projects">Projects</a>
           </li>
 
           <li>
-            <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+            <a href="#contact">Contact</a>
           </li>
         </ul>
       </nav>
@@ -273,6 +260,98 @@ function Home() {
               </a>
             </div>
           </div>
+
+            {/* CodeAlpha Projects */}
+
+{/* Image Gallery */}
+<div className="projectCard codeAlphaCard">
+  <div className="codeAlphaHeader">
+    <span className="codeAlphaTag">CodeAlpha Internship</span>
+    <span className="codeAlphaNumber">01</span>
+  </div>
+
+  <h3>Interactive Image Gallery</h3>
+
+  <p>
+    A responsive image gallery built to display and organize
+    images in an interactive layout. Designed with a focus
+    on clean presentation and user-friendly navigation.
+  </p>
+
+  <span className="codeAlphaTech">
+    HTML • CSS • JavaScript
+  </span>
+
+  <div className="codeAlphaButtons">
+    <a
+      href="https://github.com/Hopeyemi1/CodeAlpha_Project/tree/main/Task-1-Image-Gallery"
+      target="_blank"
+      rel="noreferrer"
+    >
+      View on GitHub ↗
+    </a>
+  </div>
+</div>
+
+{/* Calculator */}
+<div className="projectCard codeAlphaCard">
+  <div className="codeAlphaHeader">
+    <span className="codeAlphaTag">CodeAlpha Internship</span>
+    <span className="codeAlphaNumber">02</span>
+  </div>
+
+  <h3>Interactive Calculator</h3>
+
+  <p>
+    A functional calculator application designed to perform
+    basic mathematical operations through a clean and
+    responsive user interface.
+  </p>
+
+  <span className="codeAlphaTech">
+    HTML • CSS • JavaScript
+  </span>
+
+  <div className="codeAlphaButtons">
+    <a
+      href="https://github.com/Hopeyemi1/CodeAlpha_Project/tree/main/Calculator"
+      target="_blank"
+      rel="noreferrer"
+    >
+      View on GitHub ↗
+    </a>
+  </div>
+</div>
+
+{/* Music Player */}
+<div className="projectCard codeAlphaCard">
+  <div className="codeAlphaHeader">
+    <span className="codeAlphaTag">CodeAlpha Internship</span>
+    <span className="codeAlphaNumber">03</span>
+  </div>
+
+  <h3>Music Player</h3>
+
+  <p>
+    A browser-based music player with audio playback
+    functionality and an interactive interface for
+    enjoying music.
+  </p>
+
+  <span className="codeAlphaTech">
+    React • JavaScript • CSS
+  </span>
+
+  <div className="codeAlphaButtons">
+    <a
+      href="https://github.com/Hopeyemi1/CodeAlpha_Project/tree/main/task-4-music-player"
+      target="_blank"
+      rel="noreferrer"
+    >
+      View on GitHub ↗
+    </a>
+  </div>
+</div>
         </div>
       </section>
 

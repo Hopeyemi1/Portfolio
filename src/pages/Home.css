@@ -8,6 +8,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
   overflow-x: hidden;
 }
 
@@ -31,55 +32,47 @@ body {
   left: 0;
   right: 0;
   z-index: 1000;
-  background: rgba(11, 15, 25, 0.95);
+  background: rgba(11, 15, 25, 0.94);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding: 20px min(8%, 32px);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 24px;
   width: 100%;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
 }
 
 .logo {
   color: #3b82f6;
   font-size: clamp(1.2rem, 2.2vw, 1.6rem);
-}
-
-.navToggle {
-  display: none;
-  flex-direction: column;
-  gap: 4px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  padding: 4px;
-}
-
-.navToggle span {
-  display: block;
-  width: 24px;
-  height: 2px;
-  background: white;
-  border-radius: 999px;
+  white-space: nowrap;
 }
 
 .navLinks {
   list-style: none;
   display: flex;
+  align-items: center;
+  justify-content: flex-end;
   gap: clamp(16px, 2.5vw, 30px);
-  flex-wrap: wrap;
 }
 
 .navLinks a {
   text-decoration: none;
-  color: white;
-  transition: 0.3s ease;
+  color: #e2e8f0;
   font-weight: 500;
+  transition: color 0.2s ease;
 }
 
-.navLinks a:hover {
+.navLinks a:hover,
+.navLinks a:focus-visible {
   color: #3b82f6;
+}
+
+section[id] {
+  scroll-margin-top: 96px;
 }
 
 /* HERO */
@@ -297,109 +290,129 @@ body {
 
 /* PROJECTS */
 
-.projects {
-  padding: 80px 8%;
+#projects.projects {
+  padding: clamp(72px, 8vw, 112px) 8%;
+  background: linear-gradient(180deg, rgba(13, 19, 36, 0.72), rgba(11, 15, 25, 0));
 }
 
-.projectGrid {
+#projects .projectGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(18px, 2.5vw, 28px);
   align-items: stretch;
 }
 
-.projectCard {
-  background: #131c31;
-  border-radius: 15px;
-  overflow: hidden;
+#projects .projectCard {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 18px;
+  background: linear-gradient(145deg, #151f35, #101827);
   display: flex;
   flex-direction: column;
   height: 100%;
-  box-shadow: 0 10px 30px rgba(0,0,0,.25);
-  transition: transform .3s ease, box-shadow .3s ease;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
-.projectCard:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 18px 40px rgba(0,0,0,.35);
+#projects .projectCard:hover {
+  transform: translateY(-5px);
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.32);
 }
 
-.projectImage {
+#projects .projectImage {
+  display: block;
   width: 100%;
-  height: 220px;
+  height: clamp(170px, 20vw, 230px);
   object-fit: cover;
+  object-position: center;
+  margin-bottom: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 12px;
 }
 
-.projectCard h3 {
-  margin: 25px 25px 15px;
-  color: #fff;
-  font-size: 1.4rem;
+#projects .projectCard h3 {
+  margin: 0 0 14px;
+  color: #f8fafc;
+  font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+  line-height: 1.35;
 }
 
-.projectCard p {
-  margin: 0 25px 20px;
+#projects .projectCard > p {
+  margin: 0 0 20px;
   color: #cbd5e1;
-  line-height: 1.8;
+  font-size: 0.95rem;
+  line-height: 1.75;
   flex: 1;
 }
 
-.projectCard span {
-  margin: 0 25px 20px;
+#projects .projectCard > span {
   display: block;
-  color: #60a5fa;
-  font-size: .95rem;
+  margin: 0 0 20px;
+  color: #93c5fd;
+  font-size: 0.9rem;
+  line-height: 1.65;
   font-weight: 600;
 }
 
-.projectBtns {
+#projects .projectBtns {
   display: flex;
-  gap: 15px;
-  padding: 0 25px;
-  margin-bottom: 20px;
+  gap: 12px;
+  margin-top: auto;
   flex-wrap: wrap;
 }
 
-.projectBtns a,
-.privateBtn {
+#projects .projectBtns a,
+#projects .privateBtn {
   flex: 1;
-  min-height: 45px;
-  border-radius: 8px;
-  border: none;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
   text-decoration: none;
   display: flex;
   justify-content: center;
   align-items: center;
+  text-align: center;
+  line-height: 1.4;
   font-weight: 600;
+  font-size: 0.9rem;
 }
 
-.projectBtns a {
+#projects .projectBtns a {
   background: #2563eb;
   color: #fff;
-  transition: .3s;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.projectBtns a:hover {
+#projects .projectBtns a:hover,
+#projects .projectBtns a:focus-visible {
   background: #1d4ed8;
+  transform: translateY(-2px);
 }
 
-.privateBtn {
-  background: #374151;
-  color: white;
+#projects .privateBtn {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.18);
+  color: #e2e8f0;
   cursor: default;
 }
 
-.projectStatus {
-  margin: 0 25px 25px;
-  padding: 15px;
+#projects .projectStatus {
+  margin-top: 18px;
+  padding: 14px 16px;
   border-left: 4px solid #3b82f6;
   background: rgba(59,130,246,.08);
   border-radius: 8px;
 }
 
-.projectStatus p {
+#projects .projectStatus p {
   margin: 0;
   color: #d1d5db;
-  font-size: .95rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
 /* CONTACT */
@@ -436,8 +449,9 @@ footer {
 
 @media (max-width: 768px) {
   .hero {
-    flex-direction: column-reverse;
-    text-align: center;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    text-align: left;
   }
 
   .hero h1 {
@@ -449,30 +463,11 @@ footer {
     height: 250px;
   }
 
-  .navLinks {
-    display: none;
-  }
-
   .heroButtons {
     justify-content: center;
     flex-wrap: wrap;
   }
 }
-
-.projectImage {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 20px;
-  border: 1px solid #1e293b;
-  transition: 0.3s ease;
-}
-
-.projectImage:hover {
-  transform: scale(1.02);
-}
-
 
 .heroImage img {
   width: 300px;
@@ -529,6 +524,137 @@ footer {
   color: #cbd5e1;
 }
 
+/* =================================
+   CODEALPHA PROJECTS
+================================= */
+
+#projects .codeAlphaCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: linear-gradient(
+    145deg,
+    rgba(30, 41, 59, 0.95),
+    rgba(15, 23, 42, 0.98)
+  );
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#projects .codeAlphaCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3);
+}
+
+#projects .codeAlphaHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+#projects .codeAlphaTag {
+  display: inline-block;
+  padding: 7px 12px;
+  border-radius: 30px;
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#projects .codeAlphaNumber {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#projects .codeAlphaCard h3 {
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+#projects .codeAlphaCard p {
+  color: #cbd5e1;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+#projects .codeAlphaTech {
+  display: block;
+  margin-top: auto;
+  margin-bottom: 22px;
+  color: #93c5fd;
+  font-size: 13px;
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+#projects .codeAlphaButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#projects .codeAlphaButtons a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 11px 18px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+#projects .codeAlphaButtons a:hover,
+#projects .codeAlphaButtons a:focus-visible {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* =================================
+   TABLET RESPONSIVENESS
+================================= */
+
+@media screen and (max-width: 768px) {
+  #projects .projectGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVENESS
+================================= */
+
+@media screen and (max-width: 480px) {
+  #projects .codeAlphaHeader {
+    margin-bottom: 15px;
+  }
+
+  #projects .codeAlphaTag {
+    font-size: 11px;
+    padding: 6px 10px;
+  }
+
+  #projects .codeAlphaTech {
+    font-size: 12px;
+  }
+
+  #projects .projectGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* =====================================
    MOBILE RESPONSIVENESS
 ===================================== */
@@ -536,68 +662,55 @@ footer {
 @media (max-width: 768px) {
 
   .navbar {
-    padding: 16px 5%;
-    position: fixed;
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 8px;
+    padding: 10px 5% 12px;
   }
 
   .logo {
-    font-size: 1.35rem;
-  }
-
-  .navToggle {
-    display: flex;
+    font-size: 1.2rem;
   }
 
   .navLinks {
-    display: none;
-    position: absolute;
-    top: calc(100% + 8px);
-    right: 5%;
-    left: 5%;
-    flex-direction: column;
-    background: #0f172a;
-    padding: 16px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-    gap: 10px;
-  }
-
-  .navLinks.open {
-    display: flex;
-  }
-
-  .navLinks a {
-    display: block;
-    padding: 6px 0;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: nowrap;
+    gap: clamp(12px, 4vw, 24px);
+    font-size: 0.9rem;
   }
 
   .hero {
-    flex-direction: column-reverse;
-    text-align: center;
-    padding: 70px 5%;
-    gap: 30px;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    text-align: left;
+    padding: 112px 5% 70px;
+    gap: clamp(12px, 3vw, 24px);
   }
 
   .heroContent {
-    width: 100%;
+    flex: 1 1 0;
+    width: auto;
   }
 
   .hero h1 {
-    font-size: 2.4rem;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
     line-height: 1.2;
   }
 
   .hero h3 {
-    font-size: 1.05rem;
+    font-size: clamp(0.9rem, 2.5vw, 1.05rem);
   }
 
   .description {
     max-width: 100%;
-    font-size: 0.95rem;
+    font-size: clamp(0.82rem, 2vw, 0.95rem);
   }
 
   .heroButtons {
-    justify-content: center;
+    justify-content: flex-start;
     flex-direction: column;
   }
 
@@ -608,16 +721,24 @@ footer {
   }
 
   .heroImage img {
-    width: min(100%, 220px);
-    max-width: 220px;
+    width: 100%;
+    height: auto;
+    max-width: none;
+  }
+
+  .heroImage {
+    flex: 0 0 clamp(100px, 26vw, 180px);
   }
 
   .skills,
   .education,
   .experience,
   .stats,
-  .projects,
   .contact {
+    padding: 80px 5%;
+  }
+
+  #projects.projects {
     padding: 80px 5%;
   }
 
@@ -637,7 +758,6 @@ footer {
 
   .educationCard,
   .experienceCard,
-  .projectCard,
   .statCard {
     padding: 20px;
   }
@@ -646,21 +766,18 @@ footer {
     padding-left: 15px;
   }
 
-  .statsGrid,
-  .projectGrid {
+  .statsGrid {
     grid-template-columns: 1fr;
   }
 
-  .projectImage {
-    height: 220px;
+  #projects .projectCard {
+    padding: 22px;
   }
 
-  .projectBtns {
-    flex-wrap: wrap;
+  #projects .projectImage {
+    height: clamp(170px, 45vw, 220px);
   }
 
-  .projectBtns a,
-  .privateBtn,
   .contactLinks a {
     width: 100%;
     text-align: center;
@@ -679,15 +796,53 @@ footer {
     padding: 25px 15px;
     font-size: 0.9rem;
   }
+
+  section[id] {
+    scroll-margin-top: 100px;
+  }
 }
 
 @media (max-width: 480px) {
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .navLinks {
+    gap: clamp(10px, 3.5vw, 16px);
+    font-size: 0.8rem;
+  }
+
   .skillsGrid {
     grid-template-columns: 1fr;
   }
 
   .hero h1 {
-    font-size: 2rem;
+    font-size: clamp(1.35rem, 6vw, 1.8rem);
+  }
+
+  .hero h3 {
+    font-size: 0.88rem;
+  }
+
+  .heroImage {
+    flex-basis: clamp(76px, 25vw, 112px);
+  }
+
+  .hero .status {
+    font-size: 0.78rem;
+  }
+
+  .hero .description {
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  #projects .projectCard {
+    padding: 18px;
+  }
+
+  #projects .projectImage {
+    height: 190px;
   }
 
   .heroButtons {
