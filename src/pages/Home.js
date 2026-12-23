@@ -1,5 +1,6 @@
 import "./Home.css";
 import weconnectDashboard from "../assets/weconnect-dashboard.png";
+import pocketwise from "../assets/pocketwise.webp";
 
 const skills = [
 	{
@@ -44,11 +45,14 @@ const projects = [
 		status: "Confidential client project",
 	},
 	{
-		name: "Developer Portfolio",
-		label: "Personal website",
+		name: "PocketWise – Finance Dashboard",
+		label: "Personal Finance Dashboard",
 		description:
-			"A responsive portfolio showcasing my frontend projects, technical skills, professional experience, and contact information for recruiters and potential collaborators.",
-		technologies: ["React", "CSS", "Responsive Design"],
+			"A responsive personal finance dashboard that enables users to monitor their financial balance, track income and expenses, manage budgets, and visualize spending patterns through interactive charts and analytics.",
+		technologies: ["React", "JavaScript", "CSS", "Recharts"],
+		image: pocketwise,
+		imageAlt: "PocketWise finance dashboard preview",
+		github: "https://github.com/Hopeyemi1/finance-dashboard",
 		status: "Personal project",
 	},
 	{
@@ -79,6 +83,7 @@ const projects = [
 			"https://github.com/Hopeyemi1/CodeAlpha_Project/tree/main/task-4-music-player",
 	},
 ];
+
 
 const socialLinks = [
 	{
@@ -176,7 +181,7 @@ function Home() {
 					<div className="heroVisual">
 						<div className="heroGlow" />
 						<img
-							src="/profile.jpg"
+							src="/profile.png"
 							alt="Portrait of Yusuf Mubarak"
 						/>
 						<div className="floatingBadge">
